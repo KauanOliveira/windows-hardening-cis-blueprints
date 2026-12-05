@@ -1,0 +1,24 @@
+<AppLockerPolicy Version="1">
+  <RuleCollection Type="Exe" EnforcementMode="AuditOnly">
+    <FilePathRule Id="921cc481-6e17-4653-8f75-050b80acca20" Name="Allow all executables (Inverted Baseline)" Description="Permits all executable files by default to prevent operational disruption in environments without a full allowlist." UserOrGroupSid="S-1-1-0" Action="Allow">
+      <Conditions>
+        <FilePathCondition Path="*" />
+      </Conditions>
+    </FilePathRule>
+    <FilePathRule Id="b34f92a1-4c8d-4e92-9f01-2a7e5c8d1101" Name="Deny pip.exe for Standard Users" Description="Blocks unauthorized Python package installation via pip.exe for standard users." UserOrGroupSid="S-1-5-32-545" Action="Deny">
+      <Conditions>
+        <FilePathCondition Path="*\pip.exe" />
+      </Conditions>
+    </FilePathRule>
+    <FilePathRule Id="b34f92a1-4c8d-4e92-9f01-2a7e5c8d1102" Name="Deny pip3.exe for Standard Users" Description="Blocks pip3.exe execution for standard users." UserOrGroupSid="S-1-5-32-545" Action="Deny">
+      <Conditions>
+        <FilePathCondition Path="*\pip3.exe" />
+      </Conditions>
+    </FilePathRule>
+    <FilePathRule Id="b34f92a1-4c8d-4e92-9f01-2a7e5c8d1103" Name="Deny versioned pip3.x.exe for Standard Users" Description="Blocks version-specific pip executables such as pip3.11.exe or pip3.12.exe for standard users." UserOrGroupSid="S-1-5-32-545" Action="Deny">
+      <Conditions>
+        <FilePathCondition Path="*\pip3.*.exe" />
+      </Conditions>
+    </FilePathRule>
+  </RuleCollection>
+</AppLockerPolicy>
