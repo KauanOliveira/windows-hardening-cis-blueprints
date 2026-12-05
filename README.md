@@ -7,7 +7,7 @@ Production-tested **AppLocker policies**, **GPO hardening templates**, and **Pow
 ## Operational Workflow (Audit-to-Enforce)
 
 ```mermaid
-fhowchart LR
+flowchart LR
     A[Select Blueprint XML] --> B[Deploy in AuditOnly<br/>Deploy-AppLockerPolicy.ps1]
     B --> C[Collect Event IDs 8003/8004<br/>Get-AppLockerAuditEvents.ps1]
     C --> D{False Positives?}
@@ -39,7 +39,7 @@ Simulate a safe `AuditOnly` deployment (requires an elevated PowerShell prompt):
     -WhatIf
 ```
 
-Summarize the last 48 hours of Audit (`8003`) and Block (`804`) events to extract Publisher FQBNs for tuning:
+Summarize the last 48 hours of Audit (`8003`) and Block (`8004`) events to extract Publisher FQBNs for tuning:
 
 ```powershell
 .\applocker\scripts\Get-AppLockerAuditEvents.ps1 -Hours 48 -ExportCsv ".\triage.csv"
